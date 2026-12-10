@@ -1,3 +1,10 @@
+# 0.2.1-dev.2026121001 (prebuilt qualification pilot)
+
+- Ask the AI Assistant in the Rhythm app to change a room's lighting profile, keep a time offset, or set a room's default mode. The hub predicts the day's brightness and colour before anything is saved, and the owner approves the change on their phone.
+- Review the history of saved assistant changes and undo one. Undoing a change the owner approved also waits for the owner.
+- Saved profiles are validated when they are saved and when a backup is restored.
+- Update the packaged Rhythm server, admin API and Ingress web interface to Rhythm OS `v0.6.671-beta`. ARM64 smoke checks ran natively and AMD64 checks ran under emulation. Both published images passed anonymous registry verification. Full HAOS qualification remains pending.
+
 # 0.2.1-dev.2026112601 (prebuilt qualification pilot)
 
 - Connect Home Assistant's Model Context Protocol integration to Rhythm by entering the browser's confirmation code in the owner's Rhythm app. The owner can decline the request or revoke the connection later in Assistant access.
