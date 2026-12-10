@@ -1,3 +1,8 @@
+# 0.2.1-dev.2026121002 (prebuilt qualification pilot)
+
+- Update the add-on to Rhythm OS `07da567b` with runtime support for lighting chat through the selected hub over Remote MCP. With Remote MCP enabled, the selected hub provides lighting tools and the owner reviews persistent changes in the Rhythm app.
+- ARM64 passed container smoke tests natively. AMD64 passed under emulation on retry. Both published images passed anonymous registry verification. Full HAOS qualification remains pending.
+
 # 0.2.1-dev.2026121001 (prebuilt qualification pilot)
 
 - Ask the AI Assistant in the Rhythm app to change a room's lighting profile, keep a time offset, or set a room's default mode. The hub predicts the day's brightness and colour before anything is saved, and the owner approves the change on their phone.

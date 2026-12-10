@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "version": "0.2.1-dev.2026121001",
+  "version": "0.2.1-dev.2026121002",
   "repository": "https://github.com/sticktrk/rhythm-os",
-  "revision": "0fdfcf02556589a02305075c05fd4505c15917b0",
+  "revision": "07da567bbf74f9903390d6c6974a2e4c85223566",
   "dart": "3.11.5",
   "rust": "1.92.0",
   "node": "24",
