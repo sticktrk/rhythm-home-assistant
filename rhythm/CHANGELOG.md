@@ -1,3 +1,9 @@
+# 0.2.1-dev.2026121601 (prebuilt qualification pilot)
+
+- Ask Rhythm to light the kitchen for dinner or give the house a quick disco scene. With the updated cloud assistant, Rhythm chooses a duration based on the activity. You can specify a time, such as “Make the house festive for 20 minutes.” Existing Siri builds that already support generated scenes can use these timers.
+- Automatic lighting updates now skip lights in a temporary scene, even if an update was queued before the scene started. Other rooms keep adapting. The hub resumes current lighting when the scene ends. A new request can replace it sooner.
+- Update to Rhythm OS `353a30b2`. ARM64 passed native container tests and AMD64 passed under emulation. Both published images passed anonymous download verification. Full HAOS qualification remains pending.
+
 # 0.2.1-dev.2026121002 (prebuilt qualification pilot)
 
 - Update the add-on to Rhythm OS `07da567b` with runtime support for lighting chat through the selected hub over Remote MCP. With Remote MCP enabled, the selected hub provides lighting tools and the owner reviews persistent changes in the Rhythm app.

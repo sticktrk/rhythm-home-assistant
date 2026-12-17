@@ -4,7 +4,7 @@ This experimental add-on targets Supervisor installations, normally HAOS. Home A
 
 ## Installation and first run
 
-For a new installation, add `https://github.com/sticktrk/rhythm-home-assistant` in the HA app/add-on store. The catalog advertises `0.2.1-dev.2026110501` and downloads its published prebuilt image for your host architecture. Both a fresh installation and an update from `0.2.0` use the image without compiling software on Home Assistant. This pilot is still undergoing HAOS qualification.
+For a new installation, add `https://github.com/sticktrk/rhythm-home-assistant` in the HA app/add-on store. The catalog advertises `0.2.1-dev.2026121601` and downloads its published prebuilt image for your host architecture. Both a fresh installation and an update from `0.2.0` use the image without compiling software on Home Assistant. This pilot is still undergoing HAOS qualification.
 
 Keep existing pilot installations attached to their configured repository. Changing a branch-specific repository URL can change the Supervisor installation identity; it is not an in-place update.
 
