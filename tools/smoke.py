@@ -86,6 +86,7 @@ print(json.dumps({'status':response.status,'headers':dict(response.headers),'bod
                 time.sleep(1)
             raise AssertionError("Image did not become ready")
         session = wait_ready()
+        assert docker("exec", addon, "cat", "/run/rhythm/log-level") == "warn", "Supervisor options were ignored"
         assert session["deployment"] == "home_assistant_addon"
         labels = json.loads(docker("image", "inspect", args.image))[0]["Config"]["Labels"]
         expected_build = {
