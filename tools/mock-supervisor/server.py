@@ -61,6 +61,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"error": "Not found"}, 404)
         if self.headers.get("Authorization") != "Bearer " + TOKEN:
             return self.reply({"error": "Unauthorized"}, 401)
+        # Bashio reads the app's own options from Supervisor during startup.
+        if self.path == "/addons/self/options/config":
+            return self.reply({"result": "ok", "data": {"log_level": "warn"}})
         if self.path == "/core/api/config":
             return self.reply({"latitude": 51.5, "longitude": -0.12, "time_zone": "Europe/London"})
         if self.path == "/core/api/states":

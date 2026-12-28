@@ -46,6 +46,15 @@ class SupervisorProxyTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body["time_zone"], "Europe/London")
 
+    def test_bashio_reads_only_authenticated_self_options(self):
+        path = "/addons/self/options/config"
+        headers = {"Authorization": "Bearer " + fixture.TOKEN}
+        self.assertEqual(self.request(path)[0], 401)
+        self.assertEqual(self.request(path, {"Authorization": "Bearer wrong-token"})[0], 401)
+        self.assertEqual(self.request("/addons/other/options/config", headers)[0], 404)
+        self.assertEqual(self.request(path, headers),
+                         (200, {"result": "ok", "data": {"log_level": "warn"}}))
+
     def test_rest_rejects_non_supervisor_paths(self):
         for path in ("/api/config", "/core/config", "/anything/states"):
             self.assertEqual(self.request(path, {"Authorization": "Bearer " + fixture.TOKEN})[0], 404)
