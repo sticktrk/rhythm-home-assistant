@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "image": "ghcr.io/sticktrk/rhythm-home-assistant",
-  "source_revision": "07da567bbf74f9903390d6c6974a2e4c85223566",
-  "addon_revision": "106de86fb8b99c17bca57e82fc9e24e4aaa92ee9",
-  "version": "0.2.1-dev.2026121002",
-  "build_inputs_sha256": "dcc54d6e600335fb87a7c9dbe57f82ec905e8d19587bc35924f4e1a3432cdb00",
-  "artifact_sha256": "7d88a74eb64829d41019d04e451bc7a954b5c322891ea8fc77a051fc8e098c7a",
-  "manifest_digest": "sha256:02bea51ccb08c42d15fc1143aecb2d7557fca670070cd6eb65bf0bedfeb7b510",
+  "source_revision": "353a30b29db25511d0387823aad2249925059fff",
+  "addon_revision": "fd1bafa0630a19d903dc78e7d3565a77e6673fd8",
+  "version": "0.2.1-dev.2026121601",
+  "build_inputs_sha256": "f764d502547cb28049bdb00f4607b8d3cc04a85492c2cf4035f0efac247cf8f0",
+  "artifact_sha256": "e97ad66555ed0bb02547c828d1f0d2628076211067c70827e42d04a7baac16ef",
+  "manifest_digest": "sha256:0fbca186dc7c192be399a0496fb777b7a60bf83544623c403a045e2b314d1cd0",
   "platforms": {
     "linux/arm64": {
-      "manifest_digest": "sha256:df4fbce48a9b7d1ae320a616d168849b4cecf6b9d86fa4915148c57dbf0a5997",
-      "config_digest": "sha256:5ee66d1bb15c2cf741b2ede0f33d1a35305efa6cfce59206b30ce9ef12685bdb"
+      "manifest_digest": "sha256:6590cce9937e2006ded6451b60926244a6da3018f69becbd1efd2b5e37a168c0",
+      "config_digest": "sha256:7c760a1ca0c60943d7ac40b98b814608abddcdc61f50e7100f227da75a047d44"
     },
     "linux/amd64": {
-      "manifest_digest": "sha256:912cb679204ddc711934da147e324ffb46e386930eeee771ed0e375cc9dce13b",
-      "config_digest": "sha256:a2a6cbf47c5ce33406d437509e81fa68801ec542e5cee67b8e045f9ccf0091f0"
+      "manifest_digest": "sha256:e0d3bd3af23d1920e569414d12caac250783fe7c1478f5e786b8d239c92e69cd",
+      "config_digest": "sha256:3894cd514b8e905cedf1714cabfbac1e2d7becb2ba2ef68a71c48e24448f7381"
     }
   },
   "checks": {
@@ -23,8 +23,8 @@
       "execution": "native",
       "evidence": "candidate.oci.arm64.smoke.log",
       "evidence_sha256": "028074af2506f4d100d560dad6bb7adad30866175b53999279a6550acc3b1495",
-      "tested_config_digest": "sha256:5ee66d1bb15c2cf741b2ede0f33d1a35305efa6cfce59206b30ce9ef12685bdb",
-      "tested_image_id": "sha256:df4fbce48a9b7d1ae320a616d168849b4cecf6b9d86fa4915148c57dbf0a5997",
+      "tested_config_digest": "sha256:7c760a1ca0c60943d7ac40b98b814608abddcdc61f50e7100f227da75a047d44",
+      "tested_image_id": "sha256:6590cce9937e2006ded6451b60926244a6da3018f69becbd1efd2b5e37a168c0",
       "tested_image_digest_kind": "manifest"
     },
     "linux/amd64": {
@@ -32,8 +32,8 @@
       "execution": "emulated",
       "evidence": "candidate.oci.amd64.smoke.log",
       "evidence_sha256": "207994be7dd56664c618dfbd916f92553377263a3cfd9b8a09398e88779cb984",
-      "tested_config_digest": "sha256:a2a6cbf47c5ce33406d437509e81fa68801ec542e5cee67b8e045f9ccf0091f0",
-      "tested_image_id": "sha256:912cb679204ddc711934da147e324ffb46e386930eeee771ed0e375cc9dce13b",
+      "tested_config_digest": "sha256:3894cd514b8e905cedf1714cabfbac1e2d7becb2ba2ef68a71c48e24448f7381",
+      "tested_image_id": "sha256:e0d3bd3af23d1920e569414d12caac250783fe7c1478f5e786b8d239c92e69cd",
       "tested_image_digest_kind": "manifest"
     }
   }

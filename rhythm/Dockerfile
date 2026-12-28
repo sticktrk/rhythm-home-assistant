@@ -2,7 +2,7 @@
 # Product revision is also recorded in source.lock.json and validated by CI.
 ARG TARGETARCH
 FROM debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251 AS source
-ARG RHYTHM_SOURCE_SHA=07da567bbf74f9903390d6c6974a2e4c85223566
+ARG RHYTHM_SOURCE_SHA=353a30b29db25511d0387823aad2249925059fff
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 RUN mkdir /src && curl -fsSL --retry 3 "https://codeload.github.com/sticktrk/rhythm-os/tar.gz/${RHYTHM_SOURCE_SHA}" | tar xz --strip-components=1 -C /src
 
@@ -19,7 +19,7 @@ RUN RHYTHM_IMAGE_VERSION="$BUILD_VERSION" \
     RHYTHM_BUILD_INPUTS_SHA256="$RHYTHM_BUILD_INPUTS_SHA256" \
     cargo build --locked --release -p rhythm-addon
 
-FROM node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS ui-build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ui-build
 COPY --from=source /src/admin-ui /src/admin-ui
 WORKDIR /src/admin-ui
 RUN npm ci && npm run build:homeassistant
@@ -47,15 +47,15 @@ ARG TARGETARCH
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 # Immutable upstream release and independent per-architecture SHA-256 receipts.
 RUN case "$TARGETARCH" in \
-      amd64) checksum=77e26d8d900e0b8469f416239d14b5f296525fdf79fee6f511ef55609e3fbac2 ;; \
-      arm64) checksum=aaeb2d7d0da3614634c7e03ab13487a1522c2e79165ed2929cfe23d5e95b326d ;; \
+      amd64) checksum=ae5e8add7884b0531d66bbca4570d1de491ff6da51e4ebe7eb160cdf241d9e42 ;; \
+      arm64) checksum=2b7203b4fb0ba28a0c1e12f8855ce2c25f76d266a8d5edafac5540b6812acff6 ;; \
       *) exit 1 ;; esac; \
-    curl -fsSL --retry 3 "https://github.com/cloudflare/cloudflared/releases/download/2026.9.3/cloudflared-linux-${TARGETARCH}" -o /cloudflared && \
+    curl -fsSL --retry 3 "https://github.com/cloudflare/cloudflared/releases/download/2026.10.4/cloudflared-linux-${TARGETARCH}" -o /cloudflared && \
     echo "$checksum  /cloudflared" | sha256sum -c - && chmod 755 /cloudflared && \
-    curl -fsSL "https://raw.githubusercontent.com/cloudflare/cloudflared/2026.9.3/LICENSE" -o /cloudflared.LICENSE
+    curl -fsSL "https://raw.githubusercontent.com/cloudflare/cloudflared/2026.10.4/LICENSE" -o /cloudflared.LICENSE
 
-FROM ghcr.io/home-assistant/base-debian:bookworm@sha256:60cd882d5200157082e568a0b775cca0d9cb5704452ada3cf6f206c4dd6d83c5 AS runtime
-ARG RHYTHM_SOURCE_SHA=07da567bbf74f9903390d6c6974a2e4c85223566
+FROM ghcr.io/home-assistant/base-debian:bookworm@sha256:27d97db25871ea21095eb6f8e32ea5564797ab380eb5e947d0caa75e606513f4 AS runtime
+ARG RHYTHM_SOURCE_SHA=353a30b29db25511d0387823aad2249925059fff
 ARG BUILD_VERSION=development
 LABEL org.opencontainers.image.title="Rhythm for Home Assistant" \
       org.opencontainers.image.source="https://github.com/sticktrk/rhythm-home-assistant" \
