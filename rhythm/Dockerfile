@@ -19,7 +19,7 @@ RUN RHYTHM_IMAGE_VERSION="$BUILD_VERSION" \
     RHYTHM_BUILD_INPUTS_SHA256="$RHYTHM_BUILD_INPUTS_SHA256" \
     cargo build --locked --release -p rhythm-addon
 
-FROM node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS ui-build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ui-build
 COPY --from=source /src/admin-ui /src/admin-ui
 WORKDIR /src/admin-ui
 RUN npm ci && npm run build:homeassistant
